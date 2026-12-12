@@ -1,0 +1,17 @@
+name: game-grumps-bingo
+
+services:
+  # http://localhost:8080 (change with PORT=... in .env or the shell)
+  web:
+    build: .
+    image: game-grumps-bingo:latest
+    container_name: game-grumps-bingo
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

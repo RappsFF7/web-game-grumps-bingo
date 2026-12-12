@@ -1,0 +1,14 @@
+# Portainer stack "game-grumps-bingo" (uses the image uploaded by deploy.ps1)
+services:
+  web:
+    image: game-grumps-bingo:latest
+    container_name: game-grumps-bingo
+    ports:
+      - "9680:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,8 @@
+# only the site and the nginx config go into the image
+*
+!html
+!docker
+html/Web.config
+html/README.md
+html/images/gg_icons.pptx
+html/images/gg_website_screenshot.png
